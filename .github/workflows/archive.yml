@@ -9,26 +9,26 @@ on:
 jobs:
   build:
     name: "Archive Issues and Pull Requests"
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
-    - name: "Checkout"
-      uses: actions/checkout@v4
+      - name: "Checkout"
+        uses: actions/checkout@v4
 
-    - name: "Update Archive"
-      uses: martinthomson/i-d-template@v1
-      with:
-        make: archive
-      env:
-        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: "Update Archive"
+        uses: martinthomson/i-d-template@v1
+        with:
+          make: archive
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-    - name: "Update GitHub Pages"
-      uses: martinthomson/i-d-template@v1
-      with:
-        make: gh-archive
-      env:
-        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: "Update GitHub Pages"
+        uses: martinthomson/i-d-template@v1
+        with:
+          make: gh-archive
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-    - name: "Save Archive"
-      uses: actions/upload-artifact@v4
-      with:
-        path: archive.json
+      - name: "Save Archive"
+        uses: actions/upload-artifact@v4
+        with:
+          path: archive.json
